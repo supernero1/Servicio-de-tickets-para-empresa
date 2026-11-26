@@ -1,0 +1,10 @@
+@page "/auditoria"
+@attribute [Authorize(Roles = Roles.Admin)]
+@inherits PortalPage
+<PageTitle>Auditoría · Ticketera</PageTitle>
+<div class="page-heading"><div><span class="eyebrow">TRAZABILIDAD DEL ESPACIO</span><h1>Auditoría<span class="teal">.</span></h1><p>Quién hizo qué y cuándo. Un historial de las acciones administrativas y del trabajo.</p></div><button class="btn secondary" @onclick="Refresh">Actualizar</button></div>
+<Feedback Loading="Loading" Error="@Error" />
+<section class="panel"><div class="table-scroll"><table><thead><tr><th>Fecha y hora</th><th>Persona</th><th>Acción</th><th>Registro</th></tr></thead><tbody>@foreach (var e in events) { <tr><td>@Display.Local(e.CreatedAt).ToString("dd/MM/yyyy HH:mm:ss")</td><td>@e.Actor.FullName</td><td><strong>@e.Action</strong><small>@e.Detail</small></td><td><code>@e.Resource</code></td></tr> }</tbody></table></div><div class="pagination"><span>Página @(page) · Hora de Santiago</span><div><button class="btn secondary" disabled="@(page <= 1 || Loading)" @onclick="Previous">← Anterior</button><button class="btn secondary" disabled="@(events.Count < 30 || Loading)" @onclick="Next">Siguiente →</button></div></div></section>
+@code { private int page = 1; private List<AuditEvent> events = []; protected override Task OnInitializedAsync() => Refresh(); private Task Refresh() => Load(async () => events = await Portal.AuditAsync(page)); private Task Previous() { page--; return Refresh(); } private Task Next() { page++; return Refresh(); } }
+
+

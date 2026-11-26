@@ -1,0 +1,5 @@
+<a class="brand-identity @(Compact ? "brand-compact" : "")" href="/" aria-label="Ticketera · Inicio">
+    <span class="brand-logo-surface"><img class="brand-image" src="@Assets["brand/ticketera.svg"]" alt="Ticketera" width="400" height="80" /></span>
+    @if (!Compact) { <span class="brand-product">Tickets <span></span> Gestión de proyectos</span> }
+</a>
+@code { [Parameter] public bool Compact { get; set; } }

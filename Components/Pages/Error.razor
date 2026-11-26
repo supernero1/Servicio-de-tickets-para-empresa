@@ -1,0 +1,5 @@
+@page "/Error"
+@layout AuthLayout
+<PageTitle>Error · Ticketera</PageTitle>
+<h1>No pudimos completar la operación.</h1><p>Inténtalo nuevamente. Si el problema continúa, contacta al administrador e indica esta referencia.</p><code>@HttpContext?.TraceIdentifier</code><br /><a class="btn primary" href="/">Volver al inicio</a>
+@code { [CascadingParameter] private HttpContext? HttpContext { get; set; } }

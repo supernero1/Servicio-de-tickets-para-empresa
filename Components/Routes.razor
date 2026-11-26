@@ -1,0 +1,12 @@
+@using Ticketera.Components.Account.Shared
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
+            <NotAuthorized>
+                <AuthorizeView Context="nestedAuth"><Authorized><div class="panel form-panel"><h1>Acceso restringido</h1><p>Tu perfil no tiene acceso a esta sección.</p><a class="btn primary" href="/">Volver al inicio</a></div></Authorized><NotAuthorized><RedirectToLogin /></NotAuthorized></AuthorizeView>
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>
+

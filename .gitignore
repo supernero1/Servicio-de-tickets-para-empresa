@@ -1,0 +1,38 @@
+# Compilación, publicaciones y archivos locales del IDE
+**/bin/
+**/obj/
+.vs/
+.idea/
+TestResults/
+artifacts/
+publish/
+*.user
+*.suo
+*.pubxml
+*.pubxml.user
+*.log
+
+# Secretos y configuración privada. Solo se versionan los valores públicos.
+.env
+.env.*
+!.env.example
+appsettings.*.json
+!appsettings.Development.json
+!appsettings.Example.json
+secrets.json
+secrets.*.json
+*.pfx
+*.p12
+*.key
+
+# Bases locales, volcados y copias de seguridad
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.sql
+*.dump
+*.backup
+*.bak

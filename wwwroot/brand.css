@@ -1,0 +1,123 @@
+/* Tema genérico de Ticketera. Verde, ámbar y rojo indican estados. */
+:root {
+    --primary: #4c2aad;
+    --primary-hover: #3c1d91;
+    --brand-violet: #300099;
+    --brand-coral: #fc2c33;
+    --ink: #242438;
+    --muted: #74768a;
+    --teal: var(--primary);
+    --teal-light: #f1ecff;
+    --line: #e7e8f1;
+    --background: #f6f7fb;
+    --sidebar: #1c1932;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible { outline-color: #9475df; }
+.primary { background: var(--primary); box-shadow: 0 2px 5px #4c2aad18; }
+.primary:hover { background: var(--primary-hover); }
+.secondary { border-color: var(--line); color: #575275; }
+.secondary:hover { background: #f2eefb; }
+
+/* Identidad de Ticketera sobre una superficie clara. */
+.brand-identity { display: inline-flex; flex-direction: column; gap: 11px; width: 100%; max-width: 360px; }
+.brand-logo-surface { display: block; width: 100%; background: #fff; padding: 12px 14px; border-radius: 9px; }
+.brand-image { display: block; width: 100%; height: auto; object-fit: contain; }
+.brand-product { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 550; letter-spacing: .35px; color: #c9c4dd; }
+.brand-product > span { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: #fc6268; }
+.sidebar .brand-product { font-size: 9px; gap: 6px; padding-left: 3px; }
+.sidebar .brand-logo-surface { padding: 10px 11px; }
+.sidebar { color: #c0bbd5; }
+.workspace { background: #28243f; border-color: #3d3658; margin-top: 27px; }
+.workspace strong { color: #f4f1ff; }
+.workspace small { color: #b3abc8; }
+.workspace-icon { background: white; }
+.workspace-icon img { display: block; }
+.nav-caption { color: #a29bb7; }
+nav a:hover { background: #302947; color: #fff; }
+nav a.active { background: #3d2b66; color: #f0e7ff; box-shadow: inset 3px 0 #a98ce9; }
+.sidebar-note { color: #d8d2e9; }
+.sidebar-note p { color: #a59db9; }
+.sidebar-account { border-color: #39324f; }
+.sidebar-account strong { color: #f7f5ff; }
+.sidebar-account small { color: #b8afcd; }
+.avatar { background: #eee8fa; color: #6243a2; }
+.topbar, .topbar-label, .date-label { color: #737086; }
+.topbar-separator { color: #ccc9da; }
+.icon-button { color: #8a849d; }
+.mobile-brand, .auth-mobile-brand { display: none; }
+
+.welcome-banner { background: #efebf8; border-color: #e2daf3; }
+.welcome-banner .eyebrow { color: #7a669e; }
+.welcome-banner h2 { color: #35234f; }
+.welcome-banner p { color: #7b708e; }
+.wave, .art-spark { color: #d65f79; }
+.orbit { border-color: #ded3ef; box-shadow: 0 0 0 20px #e9e0f5, 0 0 0 21px #ded3ef; }
+.art-ticket { background: #fff; color: #7451b9; box-shadow: 3px 8px 12px #5e418818; }
+.art-ticket > span { background: #e5dcf2; }
+.art-ticket i { background: var(--primary); border-color: #efebf8; }
+.stat-icon { color: #7956b7; background: #efe9fa; }
+.stat-card > div { color: #7c768c; }
+.stat-card > small { color: #9290a2; }
+.hours-total > .icon { background: #f0ebfa; color: #8a6ab8; }
+.budget-label, .breadcrumb, .pagination { color: #8d879d; }
+.budget-label strong { color: #6c5d82; }
+.progress-track { background: #eeeaf6; }
+.progress-track > div { background: #9574d4; }
+.summary-row { border-color: var(--line); }
+.getting-started { background: #f1eff8; border-color: #d9cfee; }
+.empty-icon { background: #f4f1fa; border-color: #ebe4f5; color: #9277b9; }
+.company-card:hover { box-shadow: 0 5px 20px #4c2aad10; }
+.initials { background: #eeeaf6; color: #7b619d; }
+.company-card-footer, .project-leader { color: #898095; }
+.count { background: #f0ebf8; color: #8366ad; }
+label { color: #575168; }
+input:not([type=checkbox]), textarea, select { border-color: #e0ddeb; }
+input::placeholder, textarea::placeholder { color: #a39daf; }
+.search-field input { border: 0; }
+.form-tip { color: #888092; }
+th { background: #fbfafd; color: #948c9f; border-bottom-color: var(--line); }
+td { border-bottom-color: #efecf5; }
+.ticket-id, .ticket-side > label { color: #a298af; }
+.detail-description > .preserve, .timeline-content p { color: #6a6075; }
+.timeline-item { border-bottom-color: var(--line); }
+.footer { color: #9991a5; }
+.role-guide strong { color: #77628f; }
+.loading { color: #9689a8; }
+.spinner { border-color: #e6ddf3; border-top-color: #8663b7; }
+
+.auth-story { background: #251b42; color: #e4ddee; }
+.auth-story:after { border-color: #493665; box-shadow: 0 0 0 55px #302348, 0 0 0 56px #493665; }
+.auth-story .brand-identity { position: relative; z-index: 1; }
+.auth-story .eyebrow { color: #bca7d3; }
+.auth-story h2 { color: #faf7ff; }
+.auth-story p { color: #b9adcb; }
+.auth-story > small { color: #a291ba; }
+.flow-card { background: #332547; border-color: #503c64; }
+.flow-card .avatar { background: #513a69; color: #d5bde8; }
+.flow-card strong { color: #efe4f8; }
+.flow-card small { color: #b9a3cd; }
+.flow-card > .icon { color: #c8a4e2; }
+.flow-line { border-left-color: #79608c; }
+.auth-form .eyebrow { color: #9881b2; }
+.auth-form .login-help { color: #94899f; }
+.auth-form > footer { color: #a49aaa; }
+
+@media(max-width:900px) {
+    .auth-mobile-brand { display: block; margin-bottom: 36px; }
+    .auth-mobile-brand .brand-identity { max-width: 290px; }
+    .auth-mobile-brand .brand-logo-surface { padding: 0; }
+    .auth-mobile-brand .brand-product { color: #8c7a9e; font-size: 10px; }
+    .auth-form { padding-top: 38px; }
+}
+@media(max-width:720px) {
+    .mobile-brand { display: block; width: 134px; }
+    .mobile-brand .brand-logo-surface { padding: 0; }
+    .topbar-section { display: none; }
+    .topbar > div { gap: 10px; }
+    .topbar-actions { gap: 9px !important; }
+    .sidebar-overlay { background: #20103366; }
+    .auth-form h1 { font-size: 34px; }
+    .auth-form .eyebrow { letter-spacing: 1.1px; }
+}

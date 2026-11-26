@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" role="img" aria-labelledby="title">
+  <title id="title">Ticketera</title>
+  <rect x="4" y="8" width="64" height="64" rx="16" fill="#4c2aad"/>
+  <path d="M18 26h36v9a5 5 0 0 0 0 10v9H18v-9a5 5 0 0 0 0-10zm24 0v6m0 6v4m0 6v6" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <text x="88" y="56" fill="#242438" font-family="system-ui, sans-serif" font-size="48" font-weight="700" letter-spacing="-1">Ticketera</text>
+</svg>

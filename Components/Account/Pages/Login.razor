@@ -1,0 +1,44 @@
+@page "/Account/Login"
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("login")]
+@layout AuthLayout
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> Users
+@inject SignInManager<ApplicationUser> SignIn
+<PageTitle>Iniciar sesión · Ticketera</PageTitle>
+<span class="eyebrow">BIENVENIDO A TU ESPACIO DE TRABAJO</span>
+<h1>Todo tu equipo.<br />Un mismo lugar.</h1>
+<p class="muted">Ingresa para organizar proyectos, seguir avances y hacer que el trabajo fluya.</p>
+@if (error != null) { <div class="alert error" role="alert">@error</div> }
+<EditForm Model="Input" method="post" FormName="login" OnValidSubmit="LoginUser">
+    <DataAnnotationsValidator /><ValidationSummary />
+    <label for="email">Correo electrónico</label>
+    <InputText id="email" @bind-Value="Input.Email" type="email" autocomplete="username" placeholder="tu@empresa.com" />
+    <label for="password">Contraseña</label>
+    <InputText id="password" @bind-Value="Input.Password" type="password" autocomplete="current-password" placeholder="Tu contraseña" />
+    <button class="btn primary full" type="submit">Ingresar a mi espacio <span>→</span></button>
+</EditForm>
+<p class="login-help"><Icon Name="shield" /> Acceso privado. Tu administrador gestiona tu cuenta.</p>
+@code {
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+    [SupplyParameterFromForm] private LoginInput Input { get; set; } = default!;
+    protected override void OnInitialized() => Input ??= new();
+    [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
+    private string? error;
+    private async Task LoginUser()
+    {
+        var user = await Users.FindByEmailAsync(Input.Email.Trim());
+        if (user == null || !user.IsActive) { error = "Correo o contraseña incorrectos, o cuenta no disponible."; return; }
+        var result = await SignIn.PasswordSignInAsync(user, Input.Password, false, lockoutOnFailure: true);
+        if (result.Succeeded) {
+            var target = ReturnUrl;
+            if (string.IsNullOrEmpty(target) || !target.StartsWith('/') || target.StartsWith("//") || target.Contains('\\') || target.Contains(':')) target = "/";
+            HttpContext.Response.Redirect(user.MustChangePassword ? "/Account/ChangePassword" : target);
+        } else error = result.IsLockedOut ? "Demasiados intentos. Vuelve a intentarlo en 15 minutos." : "Correo o contraseña incorrectos, o cuenta no disponible.";
+    }
+    private sealed class LoginInput
+    {
+        [Required(ErrorMessage = "Ingresa tu correo."), EmailAddress, StringLength(256)] public string Email { get; set; } = "";
+        [Required(ErrorMessage = "Ingresa tu contraseña."), StringLength(128)] public string Password { get; set; } = "";
+    }
+}

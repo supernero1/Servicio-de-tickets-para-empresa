@@ -1,0 +1,19 @@
+@page "/tickets"
+@attribute [Authorize]
+@inherits PortalPage
+<PageTitle>Tickets · Ticketera</PageTitle>
+<div class="page-heading"><div><span class="eyebrow">EL TRABAJO EN MOVIMIENTO</span><h1>Tickets<span class="teal">.</span></h1><p>Responsables claros, avances visibles y cada tarea bajo control.</p></div>@if (Actor?.CanCreateTickets == true) { <a class="btn primary" href="/tickets/nuevo?proyecto=@ProjectId"><Icon Name="plus" /> Nuevo ticket</a> }</div>
+<Feedback Loading="Loading" Error="@Error" />
+<section class="panel"><div class="ticket-filters"><div class="search-field"><Icon Name="search" /><input aria-label="Buscar tickets" placeholder="Buscar ticket, proyecto o empresa…" @bind="search" /></div><select aria-label="Filtrar por estado" @bind="status"><option value="">Todos los estados</option>@foreach (var s in Enum.GetValues<TicketStatus>()) { <option value="@s">@Display.Status(s)</option> }</select><select aria-label="Filtrar por proyecto" @bind="project"><option value="">Todos los proyectos</option>@foreach (var p in projects) { <option value="@p.Id">@p.Company · @p.Name</option> }</select><button class="btn secondary" @onclick="Filter">Filtrar</button></div>
+@if (!Loading && tickets.Count == 0) { <EmptyState Title="No hay tickets por aquí" Description="Prueba otros filtros o crea una nueva tarea para tu equipo." /> } else if (tickets.Count > 0) { <TicketTable Tickets="tickets" /> }
+<div class="pagination"><span>@total tickets · Página @(page) de @Math.Max(1, (int)Math.Ceiling(total / 20d))</span><div><button class="btn secondary" disabled="@(page <= 1 || Loading)" @onclick="Previous">← Anterior</button><button class="btn secondary" disabled="@(page * 20 >= total || Loading)" @onclick="Next">Siguiente →</button></div></div></section>
+@code {
+    [SupplyParameterFromQuery(Name = "proyecto")] public int? ProjectId { get; set; }
+    [SupplyParameterFromQuery(Name = "estado")] public string? State { get; set; }
+    private List<TicketRow> tickets = []; private List<ProjectRow> projects = []; private int page = 1, total; private string search = "", status = "", project = "";
+    protected override Task OnParametersSetAsync() { project = ProjectId?.ToString() ?? ""; status = Enum.TryParse<TicketStatus>(State, out var s) ? s.ToString() : ""; page = 1; return Load(async () => { projects = await Portal.ProjectsAsync(); await Fetch(); }); }
+    private async Task Fetch() { var result = await Portal.TicketsAsync(search, Enum.TryParse<TicketStatus>(status, out var s) ? s : null, int.TryParse(project, out var p) ? p : null, page); tickets = result.Rows; total = result.Total; }
+    private Task Filter() { page = 1; return Load(Fetch); } private Task Previous() { page--; return Load(Fetch); } private Task Next() { page++; return Load(Fetch); }
+}
+
+

@@ -1,0 +1,4 @@
+@if (Loading) { <div class="loading" role="status"><span class="spinner"></span> Cargando tu espacio…</div> }
+@if (Error != null) { <div class="alert error" role="alert"><Icon Name="alert" /> @Error</div> }
+@if (Success != null) { <div class="alert success" role="status"><Icon Name="check" /> @Success</div> }
+@code { [Parameter] public bool Loading { get; set; } [Parameter] public string? Error { get; set; } [Parameter] public string? Success { get; set; } }

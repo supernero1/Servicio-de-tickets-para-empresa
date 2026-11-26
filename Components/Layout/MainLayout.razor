@@ -1,0 +1,33 @@
+@inherits LayoutComponentBase
+@inject PortalService Portal
+<div class="app-shell">
+    <aside class="sidebar @(menuOpen ? "open" : "")">
+        <BrandLogo />
+        <div class="workspace"><span class="workspace-icon"><img src="@Assets["favicon.svg"]" alt="" width="22" height="22" /></span><div><strong>Ticketera</strong><small>Espacio de trabajo</small></div></div>
+        <span class="nav-caption">GESTIÓN DEL TRABAJO</span>
+        <nav aria-label="Navegación principal" @onclick="() => menuOpen = false">
+            <NavLink href="/" Match="NavLinkMatch.All"><Icon Name="dashboard" /> Resumen</NavLink>
+            <NavLink href="/empresas"><Icon Name="building" /> Empresas</NavLink>
+            <NavLink href="/proyectos"><Icon Name="folder" /> Proyectos</NavLink>
+            <NavLink href="/tickets"><Icon Name="ticket" /> Tickets</NavLink>
+            @if (actor?.IsAdmin == true) {
+                <span class="nav-caption">ADMINISTRACIÓN</span>
+                <NavLink href="/usuarios"><Icon Name="users" /> Usuarios</NavLink>
+                <NavLink href="/auditoria"><Icon Name="shield" /> Auditoría</NavLink>
+            }
+        </nav>
+        <div class="sidebar-note"><span class="live-dot"></span> Cada avance cuenta.<p>Conecta a tu equipo con el próximo objetivo.</p></div>
+        <div class="sidebar-account"><span class="avatar">@Display.Initials(actor?.Name ?? "Usuario")</span><div><strong>@(actor?.Name ?? "Mi cuenta")</strong><small>@actor?.Role</small></div></div>
+    </aside>
+    @if (menuOpen) { <button class="sidebar-overlay" aria-label="Cerrar menú" @onclick="() => menuOpen = false"></button> }
+    <div class="main-shell">
+        <header class="topbar"><div><button class="icon-button mobile-menu" aria-label="Abrir menú" @onclick="() => menuOpen = !menuOpen"><Icon Name="menu" /></button><span class="mobile-brand"><BrandLogo Compact="true" /></span><span class="topbar-label">Tu espacio de trabajo</span><span class="topbar-separator">/</span><span class="topbar-section">Gestión de proyectos</span></div><div class="topbar-actions"><a href="/Account/ChangePassword" data-enhance-nav="false" title="Cambiar contraseña"><Icon Name="shield" /><span>Seguridad</span></a><form action="/Account/Logout" method="post" data-enhance="false"><AntiforgeryToken /><button class="icon-button" title="Cerrar sesión" aria-label="Cerrar sesión"><Icon Name="logout" /></button></form><span class="avatar small">@Display.Initials(actor?.Name ?? "U")</span></div></header>
+        <main class="content">@Body</main>
+        <footer class="footer"><span>Ticketera · Gestión de tickets</span><span><span class="live-dot"></span> Trabajemos mejor, juntos.</span></footer>
+    </div>
+</div>
+<div id="blazor-error-ui" data-nosnippet>La conexión se interrumpió. <a href="">Recargar</a><button class="dismiss" aria-label="Cerrar">×</button></div>
+@code {
+    private Actor? actor; private bool menuOpen;
+    protected override async Task OnInitializedAsync() { try { actor = await Portal.CurrentAsync(); } catch (PortalException) { } }
+}
